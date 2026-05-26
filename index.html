@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurazione Rete — Cisco Packet Tracer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f6f8;
+    color: #1a1a2e;
+  }
+
+  header {
+    background: #1a1a2e;
+    color: white;
+    padding: 32px 60px;
+  }
+  header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  header p { font-size: 14px; color: #8899bb; }
+
+  .content { max-width: 1200px; margin: 0 auto; padding: 50px 40px; }
+
+  /* ── INTRO ── */
+  .intro {
+    background: white;
+    border-radius: 12px;
+    padding: 40px 48px;
+    margin-bottom: 48px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 4px solid #1a1a2e;
+  }
+
+  .intro-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8899bb;
+    margin-bottom: 12px;
+  }
+
+  .intro h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+  }
+
+  .intro-lead {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 32px;
+    max-width: 820px;
+  }
+
+  .intro-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .intro-card {
+    background: #f8f9fb;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .intro-card-icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .intro-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+  }
+
+  .intro-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .intro-flow {
+    background: #f8f9fb;
+    border: 1px solid #e8eaed;
+    border-radius: 10px;
+    padding: 22px 28px;
+  }
+
+  .intro-flow h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .flow-steps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #dde1e7;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .flow-step .num {
+    background: #1a1a2e;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .flow-arrow {
+    color: #bbb;
+    font-size: 18px;
+  }
+
+  /* ── STEPS ── */
+  .step {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    align-items: start;
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .step img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .step-num {
+    display: inline-block;
+    background: #1a1a2e;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .step-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: #1a1a2e;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .detail-list {
+    list-style: none;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 16px;
+  }
+  .detail-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .detail-list li:last-child { border-bottom: none; }
+  .detail-list .key { color: #888; }
+  .detail-list .val { font-weight: 500; color: #1a1a2e; font-family: monospace; font-size: 12px; }
+  .detail-list .val.green { color: #16a34a; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cisco Packet Tracer — Configurazione Rete</h1>
+  <p>Router · DHCP · DNS · Verifica funzionamento</p>
+</header>
+
+<div class="content">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-label">Introduzione</div>
+    <h2>Cos'è questo progetto?</h2>
+    <p class="intro-lead">
+      Questo progetto simula la rete informatica di un'azienda usando <strong>Cisco Packet Tracer</strong>, 
+      un programma che permette di costruire e testare reti virtuali senza hardware fisico. 
+      L'azienda è divisa in tre reparti — Amministrazione, Produzione e Marketing — ognuno con i propri 
+      computer collegati tra loro. L'obiettivo è far sì che tutti i dispositivi possano comunicare, 
+      ricevere un indirizzo IP automaticamente e navigare i siti interni usando un nome invece di un numero.
+    </p>
+
+    <div class="intro-cards">
+      <div class="intro-card">
+        <div class="intro-card-icon">🔀</div>
+        <h3>Router</h3>
+        <p>È il "postino" della rete: riceve i dati da un reparto e li instrada verso il reparto corretto. Senza router, i reparti non potrebbero comunicare tra loro.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">📋</div>
+        <h3>DHCP</h3>
+        <p>Assegna automaticamente un indirizzo IP a ogni computer che si connette, come un receptionist che distribuisce i badge a chi entra in ufficio.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">📖</div>
+        <h3>DNS</h3>
+        <p>Traduce i nomi dei siti (es. www.amministrazione.it) in indirizzi numerici (es. 192.168.1.100), come una rubrica telefonica per i computer.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🏢</div>
+        <h3>Subnet</h3>
+        <p>È una porzione separata della rete, come un piano diverso dello stesso edificio. Ogni reparto ha la sua subnet con un proprio intervallo di indirizzi IP.</p>
+      </div>
+    </div>
+
+    <div class="intro-flow">
+      <h3>Come è strutturata la rete</h3>
+      <div class="flow-steps">
+        <div class="flow-step"><span class="num">1</span> PC del reparto</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="num">2</span> Switch (smistamento locale)</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="num">3</span> Router (instradamento)</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="num">4</span> Server DNS/DHCP</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="num">5</span> PC destinazione</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1: ROUTER -->
+  <div class="step">
+    <img src="configurazione_router.png" alt="Configurazione Router">
+    <div class="step-info">
+      <span class="step-num">STEP 01</span>
+      <div class="step-title">Configurazione del Router</div>
+      <p class="step-desc">
+        Il Router1 è il cuore della rete: collega tra loro le quattro subnet aziendali.
+        Nella finestra si vedono le interfacce attive con i rispettivi indirizzi IP, uno per ogni reparto.
+        Le due porte seriali risultano DOWN perché non utilizzate in questa simulazione.
+      </p>
+      <ul class="detail-list">
+        <li><span class="key">FastEthernet0/0</span><span class="val">192.168.1.254 — Amministrazione</span></li>
+        <li><span class="key">FastEthernet1/0</span><span class="val">192.168.2.254 — Produzione</span></li>
+        <li><span class="key">FastEthernet6/0</span><span class="val">192.168.3.254 — Marketing</span></li>
+        <li><span class="key">GigabitEthernet7/0</span><span class="val">192.168.4.254 — Server Farm</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 2: DHCP CONFIG -->
+  <div class="step">
+    <img src="configurazione_dhcp.png" alt="Configurazione DHCP">
+    <div class="step-info">
+      <span class="step-num">STEP 02</span>
+      <div class="step-title">Configurazione del servizio DHCP</div>
+      <p class="step-desc">
+        Su Server1 è attivo il servizio DHCP con il pool <strong>serverPool</strong>.
+        Ogni dispositivo della rete Amministrazione (192.168.1.0/24) che si connette
+        riceverà automaticamente un indirizzo IP, il gateway e l'indirizzo del server DNS,
+        senza dover configurare nulla manualmente.
+      </p>
+      <ul class="detail-list">
+        <li><span class="key">Pool Name</span><span class="val">serverPool</span></li>
+        <li><span class="key">Default Gateway</span><span class="val">192.168.1.254</span></li>
+        <li><span class="key">DNS Server</span><span class="val">192.168.4.100</span></li>
+        <li><span class="key">Start IP</span><span class="val">192.168.1.1</span></li>
+        <li><span class="key">Subnet Mask</span><span class="val">255.255.255.0</span></li>
+        <li><span class="key">Max utenti</span><span class="val">255</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 3: DHCP FUNZIONANTE -->
+  <div class="step">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <img src="dhcp_funzionante_finale.png" alt="DHCP Funzionante">
+    </div>
+    <div class="step-info">
+      <span class="step-num">STEP 03</span>
+      <div class="step-title">Verifica DHCP funzionante</div>
+      <p class="step-desc">
+        Aprendo la configurazione di PC0 si vede che ha ricevuto correttamente
+        tutti i parametri dal server DHCP: il gateway <strong>192.168.1.254</strong>
+        e il DNS <strong>192.168.4.100</strong> sono stati assegnati in automatico.
+        Nella barra in basso i ping verso PC3 e PC6 (reti diverse) risultano
+        <strong style="color:#16a34a">Successful</strong>, confermando che il routing inter-subnet funziona.
+      </p>
+      <ul class="detail-list">
+        <li><span class="key">Modalità IP</span><span class="val green">DHCP (automatico)</span></li>
+        <li><span class="key">Default Gateway ricevuto</span><span class="val">192.168.1.254</span></li>
+        <li><span class="key">DNS Server ricevuto</span><span class="val">192.168.4.100</span></li>
+        <li><span class="key">Ping verso PC3</span><span class="val green">Successful ✓</span></li>
+        <li><span class="key">Ping verso PC6</span><span class="val green">Successful ✓</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 4: DNS CONFIG -->
+  <div class="step">
+    <img src="configurazione_dns.png" alt="Configurazione DNS">
+    <div class="step-info">
+      <span class="step-num">STEP 04</span>
+      <div class="step-title">Configurazione del servizio DNS</div>
+      <p class="step-desc">
+        Su Server0 (192.168.4.100) è configurato il servizio DNS con tre record di tipo A,
+        uno per ogni reparto aziendale. Quando un client digita un nome di dominio,
+        il server DNS traduce quel nome nell'indirizzo IP corrispondente,
+        permettendo la navigazione per nome invece che per IP.
+      </p>
+      <ul class="detail-list">
+        <li><span class="key">www.amministrazione.it</span><span class="val">→ 192.168.1.100</span></li>
+        <li><span class="key">www.marketing.it</span><span class="val">→ 192.168.3.100</span></li>
+        <li><span class="key">www.produzione.it</span><span class="val">→ 192.168.2.100</span></li>
+        <li><span class="key">Tipo record</span><span class="val">A Record</span></li>
+        <li><span class="key">Servizio DNS</span><span class="val green">ON</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 5: DNS FUNZIONANTE -->
+  <div class="step">
+    <img src="dns_funzionante.png" alt="DNS Funzionante">
+    <div class="step-info">
+      <span class="step-num">STEP 05</span>
+      <div class="step-title">Verifica DNS funzionante</div>
+      <p class="step-desc">
+        PC8, che si trova nella rete Marketing (192.168.3.0/24), apre il browser
+        e digita <strong>http://www.amministrazione.it</strong>.
+        Il server DNS risolve il nome in 192.168.1.100, il Router1 instrada il pacchetto
+        verso la rete Amministrazione e la pagina viene caricata correttamente.
+        Questo dimostra che DNS e routing inter-subnet funzionano insieme end-to-end.
+      </p>
+      <ul class="detail-list">
+        <li><span class="key">Client</span><span class="val">PC8 — rete Marketing</span></li>
+        <li><span class="key">URL digitato</span><span class="val">www.amministrazione.it</span></li>
+        <li><span class="key">DNS risolve in</span><span class="val">192.168.1.100</span></li>
+        <li><span class="key">Routing via</span><span class="val">Router1</span></li>
+        <li><span class="key">Risultato</span><span class="val green">Pagina caricata ✓</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
